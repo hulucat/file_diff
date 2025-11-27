@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文件差异比较</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>文件差异比较</h1>
+        <form id="uploadForm" enctype="multipart/form-data">
+            <div class="file-input-group">
+                <label for="file1">文件 A:</label>
+                <input type="file" id="file1" name="file1" accept=".pdf,.docx" required>
+            </div>
+            <div class="file-input-group">
+                <label for="file2">文件 B:</label>
+                <input type="file" id="file2" name="file2" accept=".pdf,.docx" required>
+            </div>
+            <button type="submit">比较文件</button>
+        </form>
+        <div id="loading" style="display:none;">正在比较，请稍候...</div>
+        <div id="error" class="error-message" style="display:none;"></div>
+        <div id="diff-navigation" class="diff-navigation" style="display:none;"></div>
+        <div id="diffResults" class="diff-results">
+            <!-- 差异结果将在这里渲染 -->
+        </div>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>

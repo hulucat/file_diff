@@ -1,0 +1,197 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #0056b3;
+    margin-bottom: 30px;
+}
+
+.file-input-group {
+    margin-bottom: 20px;
+}
+
+.file-input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.file-input-group input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+button[type="submit"] {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+#loading {
+    text-align: center;
+    margin-top: 20px;
+    color: #007bff;
+}
+
+.error-message {
+    color: #dc3545;
+    text-align: center;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.diff-results {
+    margin-top: 30px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.diff-navigation {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #f0f0f0;
+    border-radius: 5px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.diff-navigation button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    margin: 0 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.diff-navigation button:hover {
+    background-color: #0056b3;
+}
+
+.diff-navigation button.active {
+    background-color: #0056b3;
+    font-weight: bold;
+}
+
+.diff-page-container {
+    border: 1px solid #e0e0e0;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.diff-header {
+    background-color: #f8f8f8;
+    padding: 10px 15px;
+    border-bottom: 1px solid #e0e0e0;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.diff-content-wrapper {
+    display: flex;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 13px;
+    background-color: #fff;
+}
+
+.diff-column {
+    flex: 1;
+    padding: 10px 0px;
+    white-space: pre-wrap; /* Preserve whitespace and wrap lines */
+    word-break: break-all; /* Break long words */
+    overflow-x: auto;
+    border-right: 1px solid #eee;
+}
+
+.diff-column:last-child {
+    border-right: none;
+}
+
+.diff-line {
+    padding: 2px 15px;
+    min-height: 1.2em; /* Ensure consistent line height */
+}
+
+.diff-line.unchanged {
+    background-color: #fff;
+}
+
+.diff-line.added {
+    background-color: #e6ffed; /* Light green */
+}
+
+.diff-line.removed {
+    background-color: #ffeef0; /* Light red */
+}
+
+.diff-line.empty {
+    background-color: #fdfdfd; /* Slightly different for empty placeholder */
+    visibility: hidden; /* Hide empty lines visually */
+}
+
+.diff-line.empty::before {
+    content: ' '; /* Maintain height */
+    visibility: visible;
+}
+
+.diff-line.modified {
+    background-color: #fff; /* Base background for modified lines */
+}
+
+/* Inline segment styles for word-level differences */
+.diff-segment {
+    padding: 0;
+    margin: 0;
+}
+
+.diff-segment.unchanged {
+    background-color: transparent;
+    color: inherit;
+}
+
+.diff-segment.added {
+    background-color: #acf2bd; /* Brighter green for inline additions */
+    color: #0969da;
+    font-weight: 500;
+}
+
+.diff-segment.removed {
+    background-color: #ffc1cc; /* Brighter red for inline removals */
+    color: #cf222e;
+    text-decoration: line-through;
+    opacity: 0.8;
+}
